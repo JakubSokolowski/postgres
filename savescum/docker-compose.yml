@@ -6,10 +6,11 @@ services:
       context: ./pg-primary
       dockerfile: Dockerfile
     environment:
+      PGDATA: /var/lib/postgresql/data/pgdata
       POSTGRES_USER: postgres
       POSTGRES_DB: ledger
       POSTGRES_HOST_AUTH_METHOD: trust
-      POSTGRES_INITDB_ARGS: "--data-checksums --wal-segsize=1 --auth-host=trust --auth-local=trust"
+      POSTGRES_INITDB_ARGS: "--data-checksums --wal-segsize=1"
     command:
       - postgres
       - -c
@@ -84,6 +85,8 @@ services:
     build:
       context: ./pg-replica
       dockerfile: Dockerfile
+    environment:
+      PGDATA: /var/lib/postgresql/data/pgdata
     command:
       - -c
       - hot_standby=on
