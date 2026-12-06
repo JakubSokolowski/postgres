@@ -1,0 +1,8 @@
+{
+  "name": "postgres-savescum-driver",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "pg": "^8.14.1"
+  }
+}
